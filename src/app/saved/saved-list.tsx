@@ -5,7 +5,7 @@ import { useEffect, useState } from "react";
 import { EntryCard } from "@/components/entry-card";
 import { useSaved } from "@/lib/saved";
 
-type Card = { key: string; title: string; subtitle?: string; poster?: string; video?: string };
+type Card = { key: string; title: string; subtitle?: string; poster?: string; video?: string; icon?: string; app?: string };
 
 export function SavedList() {
   const keys = useSaved();
@@ -52,7 +52,7 @@ export function SavedList() {
       <ol className="grid-tiles">
         {shown.map((c) => (
           <li key={c.key} className="min-w-0">
-            <EntryCard href={`/i/${c.key}`} title={c.title} subtitle={c.subtitle} poster={c.poster} video={c.video} />
+            <EntryCard href={`/i/${c.key}`} title={c.title} subtitle={c.subtitle} poster={c.poster} video={c.video} icon={c.icon} app={c.app} />
           </li>
         ))}
       </ol>

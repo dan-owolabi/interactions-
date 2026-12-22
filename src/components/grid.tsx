@@ -1,4 +1,4 @@
-import { SECTIONS, mediaPath, type Entry } from "@/lib/catalog";
+import { SECTIONS, appIcon, mediaPath, type Entry } from "@/lib/catalog";
 import { EntryCard } from "./entry-card";
 
 const label = Object.fromEntries(SECTIONS.map((s) => [s.id, s.single]));
@@ -14,6 +14,8 @@ export function EntryGrid({ entries, showSection = true }: { entries: Entry[]; s
             subtitle={[showSection && e.section !== "shots" ? label[e.section] : undefined, e.app].filter(Boolean).join(" · ") || undefined}
             poster={e.poster && mediaPath(e.poster)}
             video={e.video && mediaPath(e.video)}
+            icon={appIcon(e.appSlug) || undefined}
+            app={e.app}
           />
         </li>
       ))}
@@ -27,9 +29,12 @@ export function GridSkeleton({ count = 9 }: { count?: number }) {
       {Array.from({ length: count }, (_, i) => (
         <li key={i} className="flex flex-col gap-2.5">
           <div className="tile aspect-square animate-pulse" />
-          <div className="space-y-1.5 px-0.5">
-            <div className="h-4 w-3/4 rounded-full bg-control" />
-            <div className="h-3.5 w-1/3 rounded-full bg-control" />
+          <div className="flex items-center gap-3 px-0.5">
+            <div className="size-10 shrink-0 rounded-[10px] bg-control" />
+            <div className="flex-1 space-y-1.5">
+              <div className="h-4 w-3/4 rounded-full bg-control" />
+              <div className="h-3.5 w-1/3 rounded-full bg-control" />
+            </div>
           </div>
         </li>
       ))}

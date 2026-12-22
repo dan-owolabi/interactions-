@@ -1,4 +1,4 @@
-import { SECTIONS, getEntry, mediaPath } from "@/lib/catalog";
+import { SECTIONS, appIcon, getEntry, mediaPath } from "@/lib/catalog";
 
 const label = Object.fromEntries(SECTIONS.map((s) => [s.id, s.single]));
 
@@ -15,6 +15,8 @@ export async function GET(request: Request) {
         subtitle: [e.section !== "shots" ? label[e.section] : undefined, e.app].filter(Boolean).join(" · ") || undefined,
         poster: e.poster && mediaPath(e.poster),
         video: e.video && mediaPath(e.video),
+        icon: appIcon(e.appSlug) || undefined,
+        app: e.app,
       },
     ];
   });

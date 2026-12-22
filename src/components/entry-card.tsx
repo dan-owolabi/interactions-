@@ -9,10 +9,13 @@ type Props = {
   subtitle?: string;
   poster?: string;
   video?: string;
+  /** The app's icon; without one, the card shows the app's first letter. */
+  icon?: string;
+  app?: string;
 };
 
 /** A square tile with the recording, then a one-line title and a quiet subtitle. */
-export function EntryCard({ href, title, subtitle, poster, video }: Props) {
+export function EntryCard({ href, title, subtitle, poster, video, icon, app }: Props) {
   const ref = useRef<HTMLVideoElement>(null);
   const img = useRef<HTMLImageElement>(null);
   const [loaded, setLoaded] = useState(false);
@@ -67,11 +70,31 @@ export function EntryCard({ href, title, subtitle, poster, video }: Props) {
           />
         )}
       </span>
-      <span className="block min-w-0 px-0.5">
-        <span className="block truncate text-[16.5px] leading-6 font-medium" title={title}>
-          {title}
+      <span className="flex min-w-0 items-center gap-3 px-0.5">
+        {icon ? (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img
+            src={icon}
+            alt=""
+            width={40}
+            height={40}
+            loading="lazy"
+            decoding="async"
+            className="size-10 shrink-0 rounded-[10px] bg-tile outline outline-1 -outline-offset-1 outline-black/10"
+          />
+        ) : (
+          app && (
+            <span aria-hidden className="grid size-10 shrink-0 place-items-center rounded-[10px] bg-tile text-[16px] font-medium text-fg-2">
+              {app.trim().charAt(0).toUpperCase()}
+            </span>
+          )
+        )}
+        <span className="block min-w-0 flex-1">
+          <span className="block truncate text-[16.5px] leading-6 font-medium" title={title}>
+            {title}
+          </span>
+          {subtitle && <span className="block truncate text-[15px] text-fg-2">{subtitle}</span>}
         </span>
-        {subtitle && <span className="block truncate text-[15px] text-fg-2">{subtitle}</span>}
       </span>
     </Link>
   );
